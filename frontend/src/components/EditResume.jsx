@@ -24,6 +24,7 @@ import html2canvas from 'html2canvas';
 import RenderResume from './RenderResume';
 import Modal from './Modal';
 import ThemeSelector from './ThemeSelector';
+import ScaledResume from './ScaledResume';
 
 const dataURLtoFile = (dataurl, filename) => {
   const arr = dataurl.split(',');
@@ -725,15 +726,14 @@ const EditResume = () => {
                       <div className='text-center mb-4'>
                         <div className={statusStyles.completionBadge}>
                              <div className={iconStyles.pulseDot}></div>
-                             <span >Preview -{completionPercentage}% Complete</span>
+                             <span>Live preview &middot; {completionPercentage}% complete</span>
                         </div>
                       </div>
                       <div className='preview-container relative' ref={previewContainerRef}>
                        <div className={containerStyles.previewInner}>
-                                <RenderResume key={`preview-${resumeData?.template?.theme}`}
+                                <ScaledResume key={`preview-${resumeData?.template?.theme}`}
                                 templateId={resumeData?.template?.theme || ""}
                                 resumeData={resumeData}
-                                constainerWidth={previewWidth}
                                 />
                        </div>
                       </div>

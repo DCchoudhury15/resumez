@@ -2,7 +2,7 @@ import { useContext, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { UserContext } from "../context/UserContext"
 import { cardStyles } from "../assets/dummystyle"
-import { Award, Check, Clock, Edit, Trash2, TrendingUp, Zap } from "lucide-react"
+import { Check, Clock, Edit, Trash2 } from "lucide-react"
 
 export const ProfileInfoCard=()=>{
     const navigate =useNavigate()
@@ -39,160 +39,65 @@ export const ProfileInfoCard=()=>{
 // ResumeSummaryCard Component
 export const ResumeSummaryCard = ({
   title = "Untitled Resume",
-  createdAt = null,
   updatedAt = null,
   onSelect,
   onDelete,
-  completion = 85,
+  completion = 0,
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const formattedCreatedDate = createdAt
-    ? new Date(createdAt).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    })
-    : "—";
-
-  const formattedUpdatedDate = updatedAt
-    ? new Date(updatedAt).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    })
-    : "—";
-
-  const getCompletionColor = () => {
-    if (completion >= 90) return cardStyles.completionHigh;
-    if (completion >= 70) return cardStyles.completionMedium;
-    return cardStyles.completionLow;
-  };
-
-  const getCompletionIcon = () => {
-    if (completion >= 90) return <Award size={12} />;
-    if (completion >= 70) return <TrendingUp size={12} />;
-    return <Zap size={12} />;
-  };
-
-  const handleDeleteClick = (e) => {
-    e.stopPropagation();
-    if (onDelete) onDelete();
-  };
-
-  const generateDesign = () => {
-    const colors = [
-      "from-zinc-900 to-zinc-900",
-      "from-zinc-900 to-zinc-950",
-      "from-zinc-950 to-zinc-900"
-    ];
-    return colors[title.length % colors.length];
-  };
-
-  const designColor = generateDesign();
+  const edited = updatedAt
+    ? new Date(updatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+    : null;
+  const status = completion >= 80 ? "Ready to send" : completion >= 40 ? "Taking shape" : "Just started";
+  const barColor = completion >= 80 ? "bg-emerald-400" : completion >= 40 ? "bg-violet-400" : "bg-zinc-500";
 
   return (
     <div
-      className={cardStyles.resumeCard}
       onClick={onSelect}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className="group relative flex h-[400px] cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#15121f] transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/50"
     >
-      {/* Completion indicator */}
-      <div className={cardStyles.completionIndicator}>
-        <div className={`${cardStyles.completionDot} bg-gradient-to-r ${getCompletionColor()}`}>
-          <div className={cardStyles.completionDotInner} />
-        </div>
-        <span className={cardStyles.completionPercentageText}>{completion}%</span>
-        {getCompletionIcon()}
-      </div>
-
-      {/* Preview area */}
-      <div className={`${cardStyles.previewArea} bg-gradient-to-br ${designColor}`}>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className={cardStyles.emptyPreviewIcon}>
-            <Edit size={24} className="text-violet-400" />
-          </div>
-          <span className={cardStyles.emptyPreviewText}>{title}</span>
-          <span className={cardStyles.emptyPreviewSubtext}>
-            {completion === 0 ? "Start building" : `${completion}% completed`}
-          </span>
-
-          {/* Mini resume sections indicator */}
-          <div className="mt-4 flex gap-2">
-            {['Profile', 'Work', 'Skills', 'Edu'].map((section, i) => (
-              <div
-                key={i}
-                className={`px-2 py-1 text-xs rounded-md ${i < Math.floor(completion / 25)
-                  ? 'bg-violet-500/15 text-violet-300 font-medium'
-                  : 'bg-zinc-800 text-zinc-500'
-                  }`}
-              >
-                {section}
-              </div>
+      {/* A paper sheet that fills in as the resume does */}
+      <div className="relative flex-1 overflow-hidden bg-[#1b1727] px-8 pt-8">
+        <div className="mx-auto h-full w-full max-w-[240px] rounded-t-md bg-[#f7f4ee] p-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-1deg]">
+          <div className="font-serif text-lg leading-tight text-zinc-900 truncate">{title}</div>
+          <div className="mt-1 h-1.5 w-16 rounded bg-violet-300" />
+          <div className="mt-4 space-y-1.5">
+            {[90, 100, 75, 95, 60, 85, 70].map((w, i) => (
+              <div key={i} className={`h-1.5 rounded ${i * 14 < completion ? "bg-zinc-400" : "bg-zinc-200"}`} style={{ width: `${w}%` }} />
             ))}
           </div>
-        </div>
-
-        {/* Hover overlay with action buttons */}
-        {isHovered && (
-          <div className={cardStyles.actionOverlay}>
-            <div className={cardStyles.actionButtonsContainer}>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (onSelect) onSelect();
-                }}
-                className={cardStyles.editButton}
-                title="Edit"
-              >
-                <Edit size={18} className={cardStyles.buttonIcon} />
-              </button>
-              <button
-                onClick={handleDeleteClick}
-                className={cardStyles.deleteButton}
-                title="Delete"
-              >
-                <Trash2 size={18} className={cardStyles.buttonIcon} />
-              </button>
-            </div>
+          <div className="mt-4 flex gap-1">
+            {[0, 1, 2].map(i => <div key={i} className={`h-3 w-10 rounded-sm ${completion > 30 + i * 20 ? "bg-violet-200" : "bg-zinc-200"}`} />)}
           </div>
-        )}
+        </div>
+        <div className="absolute right-4 top-4 flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <button
+            onClick={e => { e.stopPropagation(); onSelect && onSelect(); }}
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500 text-white hover:bg-violet-400"
+            title="Edit"
+          >
+            <Edit size={16} />
+          </button>
+          <button
+            onClick={e => { e.stopPropagation(); onDelete && onDelete(); }}
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-800 text-zinc-300 hover:bg-red-500 hover:text-white"
+            title="Delete"
+          >
+            <Trash2 size={16} />
+          </button>
+        </div>
       </div>
 
-      {/* Info area */}
-      <div className={cardStyles.infoArea}>
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex-1">
-            <h5 className={cardStyles.title}>{title}</h5>
-            <div className={cardStyles.dateInfo}>
-              <Clock size={12} />
-              <span>Created At: {formattedCreatedDate}</span>
-              <span className="ml-2">Updated At: {formattedUpdatedDate}</span>
-            </div>
-          </div>
+      <div className="border-t border-white/10 p-5">
+        <div className="flex items-start justify-between gap-3">
+          <h5 className="truncate text-base font-semibold text-white group-hover:text-violet-300">{title}</h5>
+          <span className="shrink-0 text-xs font-semibold text-zinc-300">{completion}%</span>
         </div>
-
-        {/* Progress bar */}
-        <div className="relative w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-          <div
-            className={`h-full bg-gradient-to-r ${getCompletionColor()} rounded-full transition-all duration-700 ease-out relative overflow-hidden`}
-            style={{ width: `${completion}%` }}
-          >
-            
-          </div>
-          <div
-            className={`absolute top-0 h-full w-4 bg-gradient-to-r from-transparent to-white/50 blur-sm transition-all duration-700`}
-            style={{ left: `${Math.max(0, completion - 2)}%` }}
-          ></div>
+        <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
+          <div className={`h-full rounded-full transition-all duration-700 ${barColor}`} style={{ width: `${completion}%` }} />
         </div>
-
-        {/* Completion status */}
-        <div className="flex justify-between items-center mt-2">
-          <span className="text-xs font-medium text-zinc-500">
-            {completion < 50 ? "Getting Started" : completion < 80 ? "Almost There" : "Ready to Go!"}
-          </span>
-          <span className="text-xs font-semibold text-zinc-300">{completion}% Complete</span>
+        <div className="mt-3 flex items-center justify-between text-xs text-zinc-500">
+          <span>{status}</span>
+          {edited && <span className="flex items-center gap-1"><Clock size={12} /> Edited {edited}</span>}
         </div>
       </div>
     </div>

@@ -1,9 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-    --font-display: "Urbanist", sans-serif;
+    --font-display: "Inter", system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
     --breakpoint-3xl: 1920px;
     --color-primary: #8b5cf6
 }
@@ -14,7 +15,7 @@
     }
 
     body {
-        background-color: #09090b;
+        background-color: #0c0a12;
         color: #f4f4f5;
         color-scheme: dark;
         overflow-x: hidden;

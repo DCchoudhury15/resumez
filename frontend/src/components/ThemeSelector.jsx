@@ -1,13 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { DUMMY_RESUME_DATA, resumeTemplates } from '../utils/data';
 import Tabs from './Tabs';
 import { Check } from 'lucide-react';
 import { TemplateCard } from './Cards';
-import RenderResume from './RenderResume';
+import ScaledResume from './ScaledResume';
 const TAB_DATA=[{label:'Templates'}]
 const ThemeSelector = ({selectedTheme, setSelectedTheme, resumeData, onClose}) => {
-    const resumeRef=useRef(null)
-    const [baseWidth, setBaseWidth]=useState(800);
 
     const initialIndex=resumeTemplates.findIndex(t=>t.id===selectedTheme)
     const [selectedTemplate, setSelectedTemplate]=useState({
@@ -20,27 +18,15 @@ const ThemeSelector = ({selectedTheme, setSelectedTheme, resumeData, onClose}) =
         onClose()
 
     }
-    const updateBaseWidth=()=>{
-        if(resumeRef.current){
-            setBaseWidth(resumeRef.current.offsetWidth)
-        }
-    }
-    useEffect(()=>{
-        updateBaseWidth()
-        window.addEventListener("resize", updateBaseWidth)
-        return()=>{
-            window.removeEventListener("resize", updateBaseWidth)
-        }
-    },[])
     return (
         <div className='max-w-7xl mx-auto px-4'>
-            <div className='flex flex-col sm:flex-row items-start  sm:items-center justify-between gap-4 mb-8 p-4 sm:p-6 bg-zinc-900 rounded-2xl border border-zinc-800'>
+            <div className='flex flex-col sm:flex-row items-start  sm:items-center justify-between gap-4 mb-6 p-3 sm:p-4 bg-[#15121f] rounded-2xl border border-white/10'>
                 <Tabs tabs={TAB_DATA}activeTab={tabValue} setActiveTab={setTabValue}/>
                 <button
-  className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3
+  className="w-full sm:w-auto whitespace-nowrap flex items-center justify-center gap-2 px-6 py-2.5
     bg-violet-500 hover:bg-violet-400
     text-white font-semibold rounded-xl
-    shadow-lg hover:shadow-2xl hover:scale-105 hover:brightness-110
+    shadow-lg transition-colors
     focus:outline-none focus:ring-2 focus:ring-violet-400 transition-all duration-150"
   onClick={handleThemeSelection}
 >
@@ -49,8 +35,8 @@ const ThemeSelector = ({selectedTheme, setSelectedTheme, resumeData, onClose}) =
 </button>
             </div>
            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 items-start">
-  <div className="lg:col-span-2 bg-zinc-900 rounded-2xl border border-zinc-800 p-4 sm:p-6">
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[60vh] lg:max-h-[70vh] overflow-auto p-2">
+  <div className="min-w-0 lg:col-span-2 bg-[#15121f] rounded-2xl border border-white/10 p-4 sm:p-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[40vh] lg:max-h-[calc(80vh-200px)] overflow-auto p-2">
       {resumeTemplates.map((template, index) => (
         <TemplateCard
           key={`templates_${index}`}
@@ -66,15 +52,10 @@ const ThemeSelector = ({selectedTheme, setSelectedTheme, resumeData, onClose}) =
       ))}
     </div>
   </div>
-  <div
-    className="lg:col-span-3 bg-zinc-950 rounded-2xl border border-zinc-800 p-4 sm:p-8 flex items-center justify-center min-h-[400px]"
-    ref={resumeRef}
-      style={{ minWidth: 350, maxWidth: 700, width: "100%" }}
-  >
-    <RenderResume
+  <div className="min-w-0 lg:col-span-3 bg-[#1b1727] rounded-2xl border border-white/10 p-4 sm:p-6 max-h-[60vh] lg:max-h-[calc(80vh-152px)] overflow-y-auto">
+    <ScaledResume
       templateId={selectedTemplate?.theme || ""}
       resumeData={resumeData || DUMMY_RESUME_DATA}
-      containerWidth={baseWidth < 350 ? 350 : baseWidth > 700 ? 700 : baseWidth}
     />
   </div>
 </div>

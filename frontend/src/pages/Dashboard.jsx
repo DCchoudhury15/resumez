@@ -139,7 +139,7 @@ const handleDeleteClick=(id)=>{
             <div >
                 <h1 className={styles.headerTitle}>My Resumes</h1>
                 <p className={styles.headerSubtitle}>
-                 {allResumes.length>0 ? `You have ${allResumes.length} resumes${allResumes.length !==1 ? 's':''}` :'Start building your professional resume'}
+                 {allResumes.length>0 ? `${allResumes.length} resume${allResumes.length !==1 ? 's':''} in progress` :'Start building your professional resume'}
                 </p>
             </div>
             <div className='flex gap-4'>
@@ -147,7 +147,7 @@ const handleDeleteClick=(id)=>{
                 onClick={()=> setOpenCreateModal(true)}>
                   <div className={styles.createButtonOverlay}></div>
                   <span className={styles.createButtonContent}>
-                    Create Now
+                    New resume
                     <LucideFilePlus className='group-hover:translate-x-1 transition-transform' size={18}/>
                   </span>
                 </button>
@@ -165,7 +165,7 @@ const handleDeleteClick=(id)=>{
                   </div>
                   <h3 className={styles.emptyTitle}>No Resumes Yet</h3>
                   <p className={styles.emptyText}>
-                    You havent created any resumes yet . Start building your resume to land your dream job
+                    You have not created a resume yet. Pick a template and start with your profile.
                   </p>
                   <button className={styles.createButton} onClick={()=> setOpenCreateModal(true)}>
                     <div className={styles.createButtonOverlay}>
@@ -181,10 +181,10 @@ const handleDeleteClick=(id)=>{
               <div className={styles.grid}>
                 <div className={styles.newResumeCard} onClick={()=> setOpenCreateModal(true)}>
                   <div className={styles.newResumeIcon}>
-                    <LucideFilePlus size={32} className='text-white'/>
+                    <LucideFilePlus size={26} className='text-violet-300'/>
                   </div>
                   <h3 className={styles.newResumeTitle}>Create New Resume</h3>
-                  <p className={styles.newResumeText}>Start Building your career</p>
+                  <p className={styles.newResumeText}>Start from a template</p>
                 </div>
                 {allResumes.map((resume)=>(
                   <ResumeSummaryCard key={resume._id}imgUrl={resume.thumbnailLink}

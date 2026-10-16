@@ -4,7 +4,7 @@
 const accentButton = "bg-violet-500 hover:bg-violet-400 text-white font-semibold rounded-xl transition-colors";
 const ghostButton = "bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-semibold rounded-xl transition-colors";
 const panel = "bg-zinc-900 border border-zinc-800";
-const heading = "text-2xl font-bold text-zinc-100 mb-8";
+const heading = "font-serif text-3xl text-white mb-8";
 const item = "relative bg-zinc-950/60 border border-zinc-800 p-6 rounded-2xl";
 const textarea = "w-full p-4 bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all outline-none resize-none";
 
@@ -128,15 +128,15 @@ export const landingPageStyles = {
 
 export const dashboardStyles = {
   // Container
-  container: "container mx-auto px-4 py-8",
+  container: "max-w-6xl mx-auto px-4 sm:px-6 py-12",
 
   // Header
-  headerWrapper: "flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8",
-  headerTitle: "text-2xl font-bold text-zinc-100",
-  headerSubtitle: "text-zinc-400",
+  headerWrapper: "flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10",
+  headerTitle: "font-serif text-4xl sm:text-5xl text-white leading-tight",
+  headerSubtitle: "text-zinc-400 mt-1",
 
   // Create Button
-  createButton: `group relative px-6 py-3 ${accentButton}`,
+  createButton: "group relative inline-flex items-center rounded-full bg-violet-500 hover:bg-violet-400 px-6 py-3 text-sm font-semibold text-white transition-colors",
   createButtonOverlay: "hidden",
   createButtonContent: "relative flex items-center gap-3",
 
@@ -147,21 +147,21 @@ export const dashboardStyles = {
   // Empty State
   emptyStateWrapper: "flex flex-col items-center justify-center py-12 text-center",
   emptyIconWrapper: "bg-violet-500/10 border border-violet-500/20 p-4 rounded-full mb-4",
-  emptyTitle: "text-xl font-semibold text-zinc-100 mb-2",
+  emptyTitle: "font-serif text-3xl text-white mb-2",
   emptyText: "text-zinc-400 max-w-md mb-6",
 
   // Grid
   grid: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6",
 
   // New Resume Card
-  newResumeCard: "flex flex-col items-center justify-center bg-zinc-900/50 border-2 border-dashed border-zinc-800 rounded-2xl p-6 cursor-pointer transition-colors hover:border-violet-500/60 hover:bg-zinc-900 h-full",
-  newResumeIcon: "w-14 h-14 rounded-full bg-violet-500 flex items-center justify-center mb-4",
-  newResumeTitle: "text-lg font-semibold text-zinc-100 mb-2 text-center",
-  newResumeText: "text-zinc-400 text-center",
+  newResumeCard: "group flex h-[400px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/10 p-6 cursor-pointer transition-colors hover:border-violet-400/60 hover:bg-white/[0.02]",
+  newResumeIcon: "w-14 h-14 rounded-full bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-5 transition-transform group-hover:scale-110",
+  newResumeTitle: "font-serif text-2xl text-white mb-1 text-center",
+  newResumeText: "text-sm text-zinc-500 text-center",
 
   // Modal
   modalHeader: "flex justify-between items-center mb-4",
-  modalTitle: "text-xl font-semibold text-zinc-100",
+  modalTitle: "font-serif text-3xl text-white",
   modalCloseButton: "text-zinc-500 hover:text-zinc-300",
 
   // Delete Confirmation
@@ -173,11 +173,11 @@ export const dashboardStyles = {
 
 export const cardStyles = {
   // ProfileInfoCard styles
-  profileCard: `flex items-center gap-3 p-2 sm:p-2.5 ${panel} rounded-2xl`,
-  profileInitialsContainer: "w-10 h-10 bg-violet-500 rounded-xl flex items-center justify-center",
-  profileInitialsText: "text-base font-bold text-white",
-  profileName: "text-xs sm:text-sm font-semibold text-zinc-200",
-  logoutButton: "text-zinc-400 text-[10px] sm:text-xs font-semibold cursor-pointer hover:text-violet-400 transition-colors",
+  profileCard: "flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-4",
+  profileInitialsContainer: "w-8 h-8 bg-violet-500 rounded-full flex items-center justify-center",
+  profileInitialsText: "text-sm font-bold text-white",
+  profileName: "text-xs font-semibold text-zinc-200 leading-tight",
+  logoutButton: "text-zinc-500 text-[11px] leading-tight cursor-pointer hover:text-violet-300 transition-colors",
 
   // ResumeSummaryCard styles
   resumeCard: `group relative h-[360px] sm:h-[380px] lg:h-[400px] flex flex-col ${panel} rounded-2xl overflow-hidden cursor-pointer transition-colors hover:border-zinc-700`,
@@ -366,11 +366,11 @@ export const workExperienceStyles = {
 };
 
 export const containerStyles = {
-  main: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6",
-  header: `flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${panel} rounded-2xl py-4 px-6 mb-6`,
-  grid: "grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8",
-  formContainer: `${panel} rounded-2xl overflow-hidden`,
-  previewContainer: `${panel} rounded-2xl overflow-hidden p-4`,
+  main: "max-w-6xl mx-auto px-4 sm:px-6 py-8",
+  header: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/5 pb-6 mb-6",
+  grid: "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-6",
+  formContainer: "bg-[#15121f] border border-white/10 rounded-2xl overflow-hidden self-start",
+  previewContainer: "sticky top-24 bg-[#1b1727] border border-white/10 rounded-2xl overflow-hidden p-5",
   previewInner: "w-full max-w-[800px] mx-auto",
   modalContent: "w-[90vw] h-[80vh]",
   pdfPreview: "w-full p-4 flex justify-center",
@@ -391,7 +391,7 @@ export const buttonStyles = {
 };
 
 export const statusStyles = {
-  completionBadge: "inline-flex items-center gap-2 bg-zinc-800 px-3 py-1 rounded-full text-sm font-medium text-zinc-300",
+  completionBadge: "inline-flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1 rounded-full text-xs font-medium text-zinc-400",
   modalBadge: "inline-flex items-center gap-2 bg-violet-500/15 px-3 py-1 rounded-full text-sm font-medium text-violet-300",
   error: "flex items-center gap-3 text-sm font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-4 py-3 rounded-xl mb-4"
 };
@@ -424,7 +424,7 @@ export const photoSelectorStyles = {
 
 export const titleInputStyles = {
   container: "flex items-center gap-3",
-  titleText: "text-lg sm:text-xl font-semibold text-zinc-100",
+  titleText: "font-serif text-3xl sm:text-4xl text-white",
   editButton: "p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 transition-colors group",
   editIcon: "w-5 h-5 text-zinc-400 group-hover:text-violet-400 transition-colors",
   inputField: focused => `text-lg sm:text-xl font-semibold bg-transparent outline-none text-zinc-100 border-b-2 pb-2 transition-colors duration-300 ${focused ? 'border-violet-500' : 'border-zinc-700'}`,
