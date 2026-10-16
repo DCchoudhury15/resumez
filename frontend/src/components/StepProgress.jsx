@@ -5,9 +5,9 @@ const StepProgress = ({progress}) => {
     return (
        <>
        <style>{shimmerStyle}</style>
-       <div className='relative w-full h-4 bg-white/5 backdrop-blur-2xl overflow-hidden rounded-full border border-white/10'>
-         <div className='absolute inset-0 bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 animate-pulse'/>
-         <div className='relative h-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-violet-600 animate-flow bg-[length:200%_100%] transition-all duration-700 ease-out rounded-full overflow-hidden animate-pulse-glow' style={{width:`${progress}%`}}>
+       <div className='relative w-full h-1.5 bg-zinc-800 overflow-hidden rounded-full'>
+         
+         <div className='relative h-full bg-violet-500 transition-all duration-700 ease-out rounded-full overflow-hidden' style={{width:`${progress}%`}}>
             <div className='absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer'/>
             <div className='absolute inset-0 opacity-80'>
                 {[...Array(8)].map((_,i)=>(

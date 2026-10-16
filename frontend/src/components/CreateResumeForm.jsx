@@ -34,9 +34,9 @@ if(error.response?.data?.message){
         }
     }
     return (
-        <div className='w-full max-w-md p-8 bg-white rounded-2xl border border-gray-100 shadow-lg'>
-           <h3 className='text-2xl font-bold text-gray-900 mb-2' >Create New Resume</h3>
-           <p className='text-gray-600 mb-8'>
+        <div className='w-full max-w-md p-8 bg-zinc-900 rounded-2xl border border-zinc-800'>
+           <h3 className='text-2xl font-bold text-zinc-100 mb-2' >Create New Resume</h3>
+           <p className='text-zinc-400 mb-8'>
             Give your resume a title to get started. You can customize everything later.
            </p>
            <form onSubmit={handleCreateResume}>

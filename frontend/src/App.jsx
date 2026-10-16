@@ -16,7 +16,10 @@ const App = () => {
    <Toaster toastOptions={{
     className:"",
     style:{
-      fontSize:"13px"
+      fontSize:"13px",
+      background:"#18181b",
+      color:"#f4f4f5",
+      border:"1px solid #27272a"
     }
    }}>
 

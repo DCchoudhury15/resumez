@@ -82,11 +82,9 @@ export const ResumeSummaryCard = ({
 
   const generateDesign = () => {
     const colors = [
-      "from-blue-50 to-blue-100",
-      "from-purple-50 to-purple-100",
-      "from-emerald-50 to-emerald-100",
-      "from-amber-50 to-amber-100",
-      "from-rose-50 to-rose-100"
+      "from-zinc-900 to-zinc-900",
+      "from-zinc-900 to-zinc-950",
+      "from-zinc-950 to-zinc-900"
     ];
     return colors[title.length % colors.length];
   };
@@ -113,7 +111,7 @@ export const ResumeSummaryCard = ({
       <div className={`${cardStyles.previewArea} bg-gradient-to-br ${designColor}`}>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <div className={cardStyles.emptyPreviewIcon}>
-            <Edit size={28} className="text-indigo-600" />
+            <Edit size={24} className="text-violet-400" />
           </div>
           <span className={cardStyles.emptyPreviewText}>{title}</span>
           <span className={cardStyles.emptyPreviewSubtext}>
@@ -126,8 +124,8 @@ export const ResumeSummaryCard = ({
               <div
                 key={i}
                 className={`px-2 py-1 text-xs rounded-md ${i < Math.floor(completion / 25)
-                  ? 'bg-white/90 text-indigo-600 font-medium'
-                  : 'bg-white/50 text-gray-500'
+                  ? 'bg-violet-500/15 text-violet-300 font-medium'
+                  : 'bg-zinc-800 text-zinc-500'
                   }`}
               >
                 {section}
@@ -176,12 +174,12 @@ export const ResumeSummaryCard = ({
         </div>
 
         {/* Progress bar */}
-        <div className="relative w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+        <div className="relative w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
           <div
             className={`h-full bg-gradient-to-r ${getCompletionColor()} rounded-full transition-all duration-700 ease-out relative overflow-hidden`}
             style={{ width: `${completion}%` }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse"></div>
+            
           </div>
           <div
             className={`absolute top-0 h-full w-4 bg-gradient-to-r from-transparent to-white/50 blur-sm transition-all duration-700`}
@@ -191,10 +189,10 @@ export const ResumeSummaryCard = ({
 
         {/* Completion status */}
         <div className="flex justify-between items-center mt-2">
-          <span className="text-xs font-medium text-gray-500">
+          <span className="text-xs font-medium text-zinc-500">
             {completion < 50 ? "Getting Started" : completion < 80 ? "Almost There" : "Ready to Go!"}
           </span>
-          <span className="text-xs font-bold text-gray-700">{completion}% Complete</span>
+          <span className="text-xs font-semibold text-zinc-300">{completion}% Complete</span>
         </div>
       </div>
     </div>
@@ -203,35 +201,35 @@ export const ResumeSummaryCard = ({
 
 export const TemplateCard=({thumbnailImg, isSelected, onSelect})=>{
   return(
-    <div className={`group h-auto md:h-[300px] lg:h-[320px] flex flex-col bg-white border-2 overflow-hidden
-    cursor-pointer transition-all duration-500 hover:scale-105 hover:shadow-lg rounded-3xl
-    ${isSelected ? 'border-violet-500 shadow-lg shadow-violet-500/20 bg-violet-50'
-      :'border-gray-200 hover:border-violet-300'
+    <div className={`group h-auto md:h-[300px] lg:h-[320px] flex flex-col bg-zinc-900 border-2 overflow-hidden
+    cursor-pointer transition-colors duration-300 rounded-2xl
+    ${isSelected ? 'border-violet-500'
+      :'border-zinc-800 hover:border-zinc-600'
     }`}onClick={onSelect}>
           {thumbnailImg ?(
             <div className="relative w-full h-full overflow-hidden">
               <img src ={thumbnailImg ||'/placeholder.svg'}alt="Template Review" className="w-full h-full
               object-cover group-hover:scale-110 transition-transform duration-700"/>
-              <div className="absolute inset-0 bg-gradient-to-t from-white/60 via-transparent
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent
               to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"/>
               {isSelected &&(
                 <div className="absolute inset-0 bg-violet-500/10 flex items-center justify-center">
-                  <div className="w-16 h-16 bg-white backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg animate-pulse">
-                    <Check size={24} className="text-violet-600"/>
+                  <div className="w-16 h-16 bg-violet-500 rounded-full flex items-center justify-center">
+                    <Check size={24} className="text-white"/>
                   </div>
                   </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-violet-100/30 to-transparent opacity-0
+              <div className="absolute inset-0 bg-gradient-to-t from-violet-500/10 to-transparent opacity-0
               group-hover:opacity-100 transition-opacity duration-300">
                 </div>
 
               </div>
           ):(
-            <div className="w-full h-[200px] flex items-center flex-col justify-center bg-gradient-to-br from-violet-50 via-violet-600 to-fuchsia-50">
-              <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-2xl flex items-center justify-center mb-3">
+            <div className="w-full h-[200px] flex items-center flex-col justify-center bg-zinc-950">
+              <div className="w-12 h-12 bg-violet-500 rounded-xl flex items-center justify-center mb-3">
                 <Edit className="text-white" size={20}/>
               </div>
-              <span className="text-gray-700 font-bold">
+              <span className="text-zinc-400 font-semibold">
               No Preview
               </span>
              </div>

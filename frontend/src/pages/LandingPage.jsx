@@ -117,9 +117,9 @@ const LandingPage = () => {
                              </div>
                              <div className={landingPageStyles.statsContainer}>
                                 {[
-                                   { value: '50K+', label: 'Resumes Created', gradient: 'from-violet-600 to-fuchsia-600' },
-                                    { value: '4.9★', label: 'User Rating', gradient: 'from-orange-500 to-red-500' },
-                                    { value: '5 Min', label: 'Build Time', gradient: 'from-emerald-500 to-teal-500' }   
+                                   { value: '50K+', label: 'Resumes Created', gradient: '' },
+                                    { value: '4.9★', label: 'User Rating', gradient: '' },
+                                    { value: '5 Min', label: 'Build Time', gradient: '' }   
                                 ].map((stat, idx)=>(
                                     <div className={landingPageStyles.statItem} key={idx}>
                                         <div className={`${landingPageStyles.statNumber} ${stat.gradient}`}>
@@ -145,9 +145,13 @@ const LandingPage = () => {
                                     <defs>
                                         
  <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-+                                            <stop offset="0%" stopColor="#f1f5f9" />
-+                                            <stop offset="100%" stopColor="#e2e8f0" />
-+                                        </linearGradient>
+                                            <stop offset="0%" stopColor="#8b5cf6" />
+                                            <stop offset="100%" stopColor="#6d28d9" />
+                                        </linearGradient>
+                                        <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stopColor="#18181b" />
+                                            <stop offset="100%" stopColor="#111113" />
+                                        </linearGradient>
  
                                     </defs>
 

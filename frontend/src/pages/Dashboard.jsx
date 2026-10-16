@@ -161,7 +161,7 @@ const handleDeleteClick=(id)=>{
             {!loading && allResumes.length === 0 &&(
               <div className={styles.emptyStateWrapper}>
                 <div className={styles.emptyIconWrapper}>
-                   <LucideFilePlus size={32} className='text-violet-600'/>
+                   <LucideFilePlus size={32} className='text-violet-400'/>
                   </div>
                   <h3 className={styles.emptyTitle}>No Resumes Yet</h3>
                   <p className={styles.emptyText}>
