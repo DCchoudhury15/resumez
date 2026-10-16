@@ -5,9 +5,11 @@ import UserProvider from './context/UserContext';
 import Dashboard from './pages/Dashboard';
 import EditResume from './components/EditResume';
 import { Toaster } from 'react-hot-toast';
+import InteractiveBackground from './components/InteractiveBackground';
 const App = () => {
   return (
     <UserProvider>
+   <InteractiveBackground/>
    <Routes>
 <Route path='/' element={<LandingPage/>}/>
 <Route path='/dashboard' element={<Dashboard/>}/>

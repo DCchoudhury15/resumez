@@ -10,7 +10,7 @@ const textarea = "w-full p-4 bg-zinc-950 border border-zinc-800 rounded-xl text-
 
 export const landingPageStyles = {
   // Main container
-  container: "min-h-screen bg-zinc-950 text-zinc-100",
+  container: "min-h-screen text-zinc-100",
 
   // Header styles
   header: "fixed top-0 w-full z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800",
