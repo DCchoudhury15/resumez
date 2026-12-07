@@ -3,7 +3,9 @@ export const fixTailwindColors = (element) => {
   const clone = element.cloneNode(true);
   clone.style.position = 'absolute';
   clone.style.left = '-9999px';
-  clone.style.width = `${element.offsetWidth}px`;
+  // The source is kept hidden with display:none, which the clone copies; show it off-screen so html2canvas can measure it.
+  clone.style.display = 'block';
+  clone.style.width = `${element.offsetWidth || 800}px`;
   document.body.appendChild(clone);
 
   // Convert oklch colors to rgb

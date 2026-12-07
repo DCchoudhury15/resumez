@@ -1,4 +1,6 @@
-export const BASE_URL=import.meta.env.VITE_API_URL || 'http://localhost:4000'
+// With no API URL set (the hosted demo), requests are answered in the browser by utils/localApi.js.
+export const BROWSER_DEMO=!import.meta.env.VITE_API_URL
+export const BASE_URL=import.meta.env.VITE_API_URL || ''
 
 
 export const API_PATHS={

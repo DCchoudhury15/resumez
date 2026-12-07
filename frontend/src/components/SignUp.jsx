@@ -4,7 +4,7 @@ import { UserContext } from '../context/UserContext';
 import { useNavigate } from 'react-router-dom';
 import {validateEmail} from '../utils/helper.js'
 import axiosInstance from '../utils/axiosInstance';
-import { API_PATHS } from '../utils/apiPaths.js';
+import { API_PATHS, BROWSER_DEMO } from '../utils/apiPaths.js';
 import Input from './Input.jsx';
 
 const SignUp = ({setCurrentPage}) => {
@@ -53,6 +53,7 @@ const handleSignup=async(e)=>{
           <div className={styles.headerWrapper}>
                <h3 className={styles.signupTitle}>Create Account</h3>
                <p className={styles.signupSubtitle}>Join thousands of professionals today</p>
+               {BROWSER_DEMO && <p className='text-xs text-zinc-500 mt-2'>Demo mode: your account and resumes are saved only in this browser.</p>}
 
           </div>
           <form onSubmit={handleSignup} className={styles.signupForm}>

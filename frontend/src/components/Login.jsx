@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserContext } from '../context/UserContext';
 import axiosInstance from '../utils/axiosInstance';
-import { API_PATHS } from '../utils/apiPaths';
+import { API_PATHS, BROWSER_DEMO } from '../utils/apiPaths';
 import { authStyles as styles } from '../assets/dummystyle';
 import Input from './Input.jsx';
 import { validateEmail } from '../utils/helper';
@@ -47,6 +47,7 @@ const Login = ({setCurrentPage}) => {
               <p className={styles.subtitle}>
                 Sign in to continue building amazing resumes
               </p>
+              {BROWSER_DEMO && <p className='text-xs text-zinc-500 mt-2'>Demo mode: your account and resumes are saved only in this browser.</p>}
             </div>
             <form onSubmit={handleLogin} className={styles.form}>
                   <Input value={email} onChange={({target})=> setEmail(target.value)}

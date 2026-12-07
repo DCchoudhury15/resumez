@@ -1,5 +1,6 @@
 import axios from 'axios'
-import { BASE_URL } from './apiPaths'
+import { BASE_URL, BROWSER_DEMO } from './apiPaths'
+import localApiAdapter from './localApi'
 
 const axiosInstance=axios.create({
     baseURL:BASE_URL,
@@ -7,7 +8,8 @@ const axiosInstance=axios.create({
     headers:{
         "Content-Type":"application/json",
         Accept:"application/json",
-    }
+    },
+    ...(BROWSER_DEMO ? { adapter: localApiAdapter } : {}),
 })
 
 
@@ -31,10 +33,10 @@ axiosInstance.interceptors.response.use(
         return response;
     },
     (error)=>{
-        if(error.response.status===401){
+        if(error.response?.status===401){
             window.location.href='/'
         }
-    else if(error.response.status===500){
+    else if(error.response?.status===500){
         console.error("Server Error")
     
 }else if(error.code === 'ECONNABRATED'){
